@@ -3,9 +3,11 @@ const generateApiKey = require("../utils/generateApiKey");
 
 exports.createApiKey = async (req, res) => {
   try {
+    const userId = req.user.id;
+
     const newKey = generateApiKey();
 
-    const apiKey = new ApiKey({ key: newKey });
+    const apiKey = new ApiKey({ key: newKey , owner: userId ,dailyLimit: 1000,usageToday: 0 ,lastReset: Date.now()});
     await apiKey.save();
 
     res.json({

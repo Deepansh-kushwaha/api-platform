@@ -4,6 +4,7 @@ const morgan = require("morgan");
 const apiKeyRoutes = require("./routes/apiKeyRoutes");
 const utilityRoutes = require("./routes/utilityRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
+const authRoutes = require("./routes/auth/authRoutes");
 const app = express();
 // Middleware
 app.use(cors());
@@ -16,6 +17,8 @@ app.get("/", (req, res) => {
 });
 
 
+app.use('/api/v1/auth',authRoutes)
+app.use('/api/v1/keys/my-keys',apiKeyRoutes)
 app.use("/api/v1/keys", apiKeyRoutes);
 app.use("/api/v1/utils", utilityRoutes);
 app.use("/api/v1/dashboard", dashboardRoutes);
