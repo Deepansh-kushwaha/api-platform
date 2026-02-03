@@ -18,7 +18,6 @@ app.get("/", (req, res) => {
 
 
 app.use('/api/v1/auth',authRoutes)
-app.use('/api/v1/keys/my-keys',apiKeyRoutes)
 app.use("/api/v1/keys", apiKeyRoutes);
 app.use("/api/v1/utils", utilityRoutes);
 app.use("/api/v1/dashboard", dashboardRoutes);
