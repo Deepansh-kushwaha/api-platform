@@ -20,3 +20,13 @@ exports.createApiKey = async (req, res) => {
     res.status(500).json({ error: "Key generation failed" });
   }
 };
+
+exports.myKeys = async (req, res) => {
+  try {
+    const userId = req.user.id;
+    const keys = await ApiKey.find({ owner: userId }).select("key usageToday dailyLimit createdAt");
+    res.json({keys, 'total keys': keys.length});
+  } catch (error) {
+    res.status(500).json({ error: "Failed to load keys" });
+  }
+};
